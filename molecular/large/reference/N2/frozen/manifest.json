@@ -1,0 +1,13 @@
+{
+  "molecule": "N2",
+  "electrons": 14,
+  "spatial_orbitals": 10,
+  "constant": 11.524303704480001,
+  "input_sha256": "0ee395a9da4d932ba60c04b0febbe613f41f87b1d33cebb997db168bcfb0a46a",
+  "seed_namespace": "h2o-n2-fullspace-srcdf-vs-pauli-shallow-collector-v5-huang2021",
+  "files": {
+    "selected.csv": "82443659d016b7ce5e5857d35960fcebd68e5fb9208395a564bf52f508879eac",
+    "weight_fit.json": "773a7516a9d47953d74f0f5aa7987e8189441cbad22a10b119b6898df0388b46",
+    "K55.npz": "63a0768d5666f9842f82caf98ec44b23cb887dbd49b0411952ac927b2091f14e"
+  }
+}

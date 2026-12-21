@@ -1,0 +1,904 @@
+{
+  "cases": [
+    {
+      "benchmark": "sparse",
+      "instance": 1,
+      "slug": "sparse4_seed0_1",
+      "file_sha256": "c311dbe6e7c0d34a4449fd38eea9c90af3845e659fb99d5fe25c11e6463862c6",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.03206645777643089,
+      "input_path": "sparse_hamiltonian_4_1.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 2,
+      "slug": "sparse4_seed0_2",
+      "file_sha256": "5deae5073612742cec8b0cfbd4ad7de3816cf989ed6b0acf770017dbbdc6e7a5",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.006702489544134526,
+      "input_path": "sparse_hamiltonian_4_2.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 3,
+      "slug": "sparse4_seed0_3",
+      "file_sha256": "485505781b078ffba68c7999effc55f49b8c50580ac32ed348458720c81caf81",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.006143699582188416,
+      "input_path": "sparse_hamiltonian_4_3.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 4,
+      "slug": "sparse4_seed0_4",
+      "file_sha256": "065ab8b8e27edbb680d9d3025374479c6069545dff08a40073d67824939b3114",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.041074523040506565,
+      "input_path": "sparse_hamiltonian_4_4.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 5,
+      "slug": "sparse4_seed0_5",
+      "file_sha256": "6774287b0184ea394d90e5f2b4781461d32b38697d5b8ed86bf7a694ecc828e1",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.06124744921969759,
+      "input_path": "sparse_hamiltonian_4_5.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 6,
+      "slug": "sparse4_seed0_6",
+      "file_sha256": "d41cde8a31b8764ff8b54145e9f5e98c76014a13ebfed86e7dcedd263957cbde",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.04359603520387615,
+      "input_path": "sparse_hamiltonian_4_6.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 7,
+      "slug": "sparse4_seed0_7",
+      "file_sha256": "b32bdb8b3e3c3d0715b3c55bed9f8070784802d902cd5cd9e503cc0cb541a586",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.026788163321751293,
+      "input_path": "sparse_hamiltonian_4_7.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 8,
+      "slug": "sparse4_seed0_8",
+      "file_sha256": "54aecb3b36349ad59c82cffe2191988da491be4753eb10c5c0a2626024d3921a",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.04460926183235735,
+      "input_path": "sparse_hamiltonian_4_8.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 9,
+      "slug": "sparse4_seed0_9",
+      "file_sha256": "c033705de1b2739b0f018bc8b088d43152f33c5035c1931e431e0da7344fb03d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.028859572719725772,
+      "input_path": "sparse_hamiltonian_4_9.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 10,
+      "slug": "sparse4_seed0_10",
+      "file_sha256": "c8f3b0371a60c6fbba580501af3aa6f0d3cb096fa1c096c81a1634115d5922ed",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.0774682785357496,
+      "input_path": "sparse_hamiltonian_4_10.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 11,
+      "slug": "sparse4_seed0_11",
+      "file_sha256": "2ed4c4882e65f555cfd695a77f81030842b2adb259fda7678c182f24a827563b",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.04210970119224093,
+      "input_path": "sparse_hamiltonian_4_11.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 12,
+      "slug": "sparse4_seed0_12",
+      "file_sha256": "81fb50d1219c3dba166707b218d1f13bd79e845d3d511ec535c4e3e0bbcc2587",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.0938226940788184,
+      "input_path": "sparse_hamiltonian_4_12.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 13,
+      "slug": "sparse4_seed0_13",
+      "file_sha256": "fc5fbce1d09b5025507c711b29b66dfd723faec69f4541ac8b6d888232cba0f8",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.028738751841277395,
+      "input_path": "sparse_hamiltonian_4_13.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 14,
+      "slug": "sparse4_seed0_14",
+      "file_sha256": "5511a36f29cab3347d7157701a5508c8ac556a12354cadef7708b3cce1a6a43c",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.06763639268658819,
+      "input_path": "sparse_hamiltonian_4_14.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 15,
+      "slug": "sparse4_seed0_15",
+      "file_sha256": "6938f762c72b1b00589d1260edc6b4cf6746f61de0af52c1023d970e9b9af738",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.01760622266286701,
+      "input_path": "sparse_hamiltonian_4_15.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 16,
+      "slug": "sparse4_seed0_16",
+      "file_sha256": "525604f0e53bbcbaaed49e759dafd8aeba83af13ab56113d9edaa0a1753fea69",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.010420791705897249,
+      "input_path": "sparse_hamiltonian_4_16.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 17,
+      "slug": "sparse4_seed0_17",
+      "file_sha256": "332de223fe188a1bdd63f9aebf6b0f45ed22efdfe1a261d4e1302ed12843067a",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.03646885521232895,
+      "input_path": "sparse_hamiltonian_4_17.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 18,
+      "slug": "sparse4_seed0_18",
+      "file_sha256": "06f47cab2c2504a69c9d274f07e2ffde7c6fe7051ca6e5947e54df4d6df30766",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.046163635935323265,
+      "input_path": "sparse_hamiltonian_4_18.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 19,
+      "slug": "sparse4_seed0_19",
+      "file_sha256": "087cf6c6ef0013f5363de817a4e3f474fd6f174ac8a2ef2190abcb32995a7a11",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.010200559008953343,
+      "input_path": "sparse_hamiltonian_4_19.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 20,
+      "slug": "sparse4_seed0_20",
+      "file_sha256": "f086166894e9810e5f4ed1bce36378bf7d08c872d5ec9de90ed7c90162e32b56",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.04000271282661048,
+      "input_path": "sparse_hamiltonian_4_20.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 21,
+      "slug": "sparse4_seed0_21",
+      "file_sha256": "f60c8521a9e4923c0bc5a6d1d6a13202f57eba44dfa0e4e0922aa307cdc3bb01",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.06459050419790298,
+      "input_path": "sparse_hamiltonian_4_21.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 22,
+      "slug": "sparse4_seed0_22",
+      "file_sha256": "8d99cb88de54f11205a76a3d6f68ab956708a25c0eaed15b225b5a1c306fa176",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.004384926313871538,
+      "input_path": "sparse_hamiltonian_4_22.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 23,
+      "slug": "sparse4_seed0_23",
+      "file_sha256": "82e576e4353a9b87659c66d2a77aa0959b92334ef3f9b638e61027cc70fd7245",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.04164387187838121,
+      "input_path": "sparse_hamiltonian_4_23.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 24,
+      "slug": "sparse4_seed0_24",
+      "file_sha256": "23c34dad847f3c05374472c30933ffa267d4e5f75d7d3954169d728242d81d0c",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.013420795105088906,
+      "input_path": "sparse_hamiltonian_4_24.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 25,
+      "slug": "sparse4_seed0_25",
+      "file_sha256": "3a5480bce642f418de34c84600645468f59fdef2e1a9cc54a8a8875bd3e57583",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.04042184375309696,
+      "input_path": "sparse_hamiltonian_4_25.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 26,
+      "slug": "sparse4_seed0_26",
+      "file_sha256": "cfc70a3284f1bcd2b1891a98d4928365900f247e8bfcabf3cbbdb54b9041411f",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.10696252363790212,
+      "input_path": "sparse_hamiltonian_4_26.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 27,
+      "slug": "sparse4_seed0_27",
+      "file_sha256": "ad55a85fbd7dc2134f78e54ee4b3d5ed734dc34027eb5deef9e8c3228bfd9b1d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.16625667150195447,
+      "input_path": "sparse_hamiltonian_4_27.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 28,
+      "slug": "sparse4_seed0_28",
+      "file_sha256": "af74707a64842eb99869cfb73c14cf8ca6530b9b3c8e15d24392fee8d1215d92",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.03415604588842901,
+      "input_path": "sparse_hamiltonian_4_28.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 29,
+      "slug": "sparse4_seed0_29",
+      "file_sha256": "07b0fe668b21a1bbea98d10e2f5aa55274fd44b70fdd94fd8202dc6a2b4f640d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.027644443024713534,
+      "input_path": "sparse_hamiltonian_4_29.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 30,
+      "slug": "sparse4_seed0_30",
+      "file_sha256": "e02c0b73cebc416d0a8e81cb67ababfde61f21e21c3a48ca53e6e397f9671463",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.043578732655276065,
+      "input_path": "sparse_hamiltonian_4_30.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 31,
+      "slug": "sparse4_seed0_31",
+      "file_sha256": "3e9d6fcdd4761fe8a3756a1c9a07099dd0b3e006bb7a48f926e39fae9fe87d30",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.010661549069841398,
+      "input_path": "sparse_hamiltonian_4_31.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 32,
+      "slug": "sparse4_seed0_32",
+      "file_sha256": "98f0d90b56a8c1ff490ef1587d94a112ac9baef7762677fd943d42b0bc912c1d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.0003876445270682878,
+      "input_path": "sparse_hamiltonian_4_32.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 33,
+      "slug": "sparse4_seed0_33",
+      "file_sha256": "7da871585230d9b17c8539190a4c363ab3cdeaf3b77b519fd8db1e3014fa35d0",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.04955985402685225,
+      "input_path": "sparse_hamiltonian_4_33.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 34,
+      "slug": "sparse4_seed0_34",
+      "file_sha256": "d7e9d401e8c90611555ad5682e367f0ac65eadef1fd0c64aaf60498136bcefee",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.0861073467782498,
+      "input_path": "sparse_hamiltonian_4_34.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 35,
+      "slug": "sparse4_seed0_35",
+      "file_sha256": "e00d39d8f4643afb5b3d80682ec0694c5c6238d1d6293f6aaab605ac03dceb0d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.004574117470089108,
+      "input_path": "sparse_hamiltonian_4_35.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 36,
+      "slug": "sparse4_seed0_36",
+      "file_sha256": "c7b7ce8ddb7d6e0bab853c3718df3968d6bc576fdc6487265a134b52b6dda466",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.032395106896984,
+      "input_path": "sparse_hamiltonian_4_36.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 37,
+      "slug": "sparse4_seed0_37",
+      "file_sha256": "50f38a7f9c8e5e06dd723f7e2357a099194a5184cf32d440b498cb4a79850b5d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.09820696346970173,
+      "input_path": "sparse_hamiltonian_4_37.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 38,
+      "slug": "sparse4_seed0_38",
+      "file_sha256": "e78a81d03afd4b9772e8e53a89ab10ffc8b9cda6b84672f30e8f702c2471845f",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.01636998659025648,
+      "input_path": "sparse_hamiltonian_4_38.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 39,
+      "slug": "sparse4_seed0_39",
+      "file_sha256": "42f3490b63e628253c8c686b1b1c6473618a4eb5df946c4093b382f2ed67b196",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.046531276974335706,
+      "input_path": "sparse_hamiltonian_4_39.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 40,
+      "slug": "sparse4_seed0_40",
+      "file_sha256": "b5f04e50c6d1d17d24a8ae0110fdb25edc63f585ba780328eefc715d85748f3d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.02654762368169473,
+      "input_path": "sparse_hamiltonian_4_40.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 41,
+      "slug": "sparse4_seed0_41",
+      "file_sha256": "474a3ad6a6768211273bcc94ba93cc8a727c69d3137656998ab50fb70d85fbee",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.10877085148106806,
+      "input_path": "sparse_hamiltonian_4_41.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 42,
+      "slug": "sparse4_seed0_42",
+      "file_sha256": "228dea3da4dc8c659f57e820b67c4f67db605dd6253c06a877a9bf06fb86efda",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.011793558046152158,
+      "input_path": "sparse_hamiltonian_4_42.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 43,
+      "slug": "sparse4_seed0_43",
+      "file_sha256": "9bd21d3655bc6918c274181c7f3eebe64a6aabc1a15b2e63b1a8de1365017873",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.054353889175168646,
+      "input_path": "sparse_hamiltonian_4_43.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 44,
+      "slug": "sparse4_seed0_44",
+      "file_sha256": "eea0c08a58f8125bb94bea61eddac5b0aa314d186ef2ca484ea5691e106979db",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.012918687748674442,
+      "input_path": "sparse_hamiltonian_4_44.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 45,
+      "slug": "sparse4_seed0_45",
+      "file_sha256": "22053585fe0b664613caa6f87201bd396824cef7df5a2737f7bfb3a84dae9b36",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.06118223569008817,
+      "input_path": "sparse_hamiltonian_4_45.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 46,
+      "slug": "sparse4_seed0_46",
+      "file_sha256": "d146996f23421e74809f5be2226b0c26e721ee1a8e8c17766d6a49bafc78f1a1",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.029210262759775993,
+      "input_path": "sparse_hamiltonian_4_46.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 47,
+      "slug": "sparse4_seed0_47",
+      "file_sha256": "b27fc011e47bbaf73844a226492bfee91ad7bcb853964e8b08608b3a9633c297",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.01148793726239928,
+      "input_path": "sparse_hamiltonian_4_47.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 48,
+      "slug": "sparse4_seed0_48",
+      "file_sha256": "c403e93d9f1d839a936f43f70aeef7ca15ec74bd1ddd232884b1711867da5641",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": -0.02765540083830764,
+      "input_path": "sparse_hamiltonian_4_48.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 49,
+      "slug": "sparse4_seed0_49",
+      "file_sha256": "82883a99c29ef91e56d6ce9fba62d63ce5eb98248d18f3ad853daf226338146f",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.02704036920827441,
+      "input_path": "sparse_hamiltonian_4_49.npy"
+    },
+    {
+      "benchmark": "sparse",
+      "instance": 50,
+      "slug": "sparse4_seed0_50",
+      "file_sha256": "a927cf252108f74975e385c4ffc2c462a6f8a0d555721f75fe6ad89c9c5a19dd",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 0.01909134297101301,
+      "input_path": "sparse_hamiltonian_4_50.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 1,
+      "slug": "dense4_seed0_1",
+      "file_sha256": "202dc5030a93e8a54a084d0abb8453678608f9b2217a52fa0d29f4badeb44afe",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3246241997783623,
+      "input_path": "dense_hamiltonian_4_1.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 2,
+      "slug": "dense4_seed0_2",
+      "file_sha256": "100d1791e0f0c2a5af6ef5176d0d050efc37f199ba66a052422c54e1cb1835e2",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.316435537939439,
+      "input_path": "dense_hamiltonian_4_2.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 3,
+      "slug": "dense4_seed0_3",
+      "file_sha256": "8bf1bba22f5341c74415bdb4650f2b19cd597b83c2080acde3272ba4a4f85c60",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.6501881307222697,
+      "input_path": "dense_hamiltonian_4_3.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 4,
+      "slug": "dense4_seed0_4",
+      "file_sha256": "442ec29e68f22c1d0289a0bedb3ed500fb29dd1f7a16e99e131a1932df559d1e",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5647262126910626,
+      "input_path": "dense_hamiltonian_4_4.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 5,
+      "slug": "dense4_seed0_5",
+      "file_sha256": "eff14146173bbbc365416b3f87678388788a53efebbc1e330024519143723691",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.4640620214388709,
+      "input_path": "dense_hamiltonian_4_5.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 6,
+      "slug": "dense4_seed0_6",
+      "file_sha256": "9db52becd32beff2eb50021c18895812f3612d240f660abb15a45af2be15e155",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5581398211752882,
+      "input_path": "dense_hamiltonian_4_6.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 7,
+      "slug": "dense4_seed0_7",
+      "file_sha256": "b3361a3912b16ac80f4c8862b5eee84c7b5feb1b90b9a8d3263ac36541c71afb",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5800946781928458,
+      "input_path": "dense_hamiltonian_4_7.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 8,
+      "slug": "dense4_seed0_8",
+      "file_sha256": "8896e41be8eea24fd9096be1413bf6d6339b6e830729c40dd64816ed3cc8e613",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.745111536308158,
+      "input_path": "dense_hamiltonian_4_8.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 9,
+      "slug": "dense4_seed0_9",
+      "file_sha256": "f3c647d98ee770138194ba89d73ce5cb5c1ff10c3faa29c4b62126413eb22235",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 2.0305290069926585,
+      "input_path": "dense_hamiltonian_4_9.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 10,
+      "slug": "dense4_seed0_10",
+      "file_sha256": "63e5fa6b3f07e54d211e3939098a9d2249815ba7111ce9f0a47eb733d996c46a",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.674696935573948,
+      "input_path": "dense_hamiltonian_4_10.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 11,
+      "slug": "dense4_seed0_11",
+      "file_sha256": "c2817804d60557c45d1eac4d2ea0eafbbeba5bfb9e02f7d2febcd1f7c0eecf9b",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.7272837933691458,
+      "input_path": "dense_hamiltonian_4_11.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 12,
+      "slug": "dense4_seed0_12",
+      "file_sha256": "d7354304deec266d38802528e401d32e357b978b2f2678d4af31fe2a9e672ab5",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5031326909267952,
+      "input_path": "dense_hamiltonian_4_12.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 13,
+      "slug": "dense4_seed0_13",
+      "file_sha256": "f8b5848731a9f05c43f9cfafef712513f71292d8a54b5cc338131be9626ddc3a",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.781984590242563,
+      "input_path": "dense_hamiltonian_4_13.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 14,
+      "slug": "dense4_seed0_14",
+      "file_sha256": "d53d27380fa0253adadd1013f262e382615b101e34bd79bb1b53def091973214",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.629101601338186,
+      "input_path": "dense_hamiltonian_4_14.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 15,
+      "slug": "dense4_seed0_15",
+      "file_sha256": "9e7a1de5fc75794f9a677dd934d3128e0ce9ebc1febdd66e9396fc5ec19cfa84",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.2108635289604102,
+      "input_path": "dense_hamiltonian_4_15.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 16,
+      "slug": "dense4_seed0_16",
+      "file_sha256": "264fc524895018a336c485b1ef4c4b00ded3d7ddeed1b2d3d97d90a2a33533cc",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3369423110444267,
+      "input_path": "dense_hamiltonian_4_16.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 17,
+      "slug": "dense4_seed0_17",
+      "file_sha256": "8c2cdfceb6617282542242135dfcb0c47754e7d2fd3e23dc451af1818ea15900",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.4840056982054366,
+      "input_path": "dense_hamiltonian_4_17.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 18,
+      "slug": "dense4_seed0_18",
+      "file_sha256": "cdab312928e5ec00502c21b4a856ab1a4b4da74810c6b24132d519bdfc387e72",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3432547783455782,
+      "input_path": "dense_hamiltonian_4_18.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 19,
+      "slug": "dense4_seed0_19",
+      "file_sha256": "9f08c050ade99dc3d448585d32c8002c003ba2d5c11822163bdfd9256d70e927",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.914697590479037,
+      "input_path": "dense_hamiltonian_4_19.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 20,
+      "slug": "dense4_seed0_20",
+      "file_sha256": "82cdcd0533039010aeb311b43a5ad7443761d86327e3d44c290f1fd8c804ad61",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.9455001085373376,
+      "input_path": "dense_hamiltonian_4_20.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 21,
+      "slug": "dense4_seed0_21",
+      "file_sha256": "b26f7fd637f1c9d1d23416598d4a403d564ac1358df3906d7304bac4dd7ba8b4",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.7246119478090716,
+      "input_path": "dense_hamiltonian_4_21.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 22,
+      "slug": "dense4_seed0_22",
+      "file_sha256": "691a04cb8e35c554f46df5f1a63d30ff03934afc29611f90aa7c2233db68038a",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.2189542730099627,
+      "input_path": "dense_hamiltonian_4_22.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 23,
+      "slug": "dense4_seed0_23",
+      "file_sha256": "39c33eb7f69f33b91d21973e005d3fda30af5b7cc508b55f94f074b397f702af",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3895642852083907,
+      "input_path": "dense_hamiltonian_4_23.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 24,
+      "slug": "dense4_seed0_24",
+      "file_sha256": "d3e3e38470b82936c4fe0cb4df38b0be3ef5c7a0ca2283ffc161699c60d22c63",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3969383958509032,
+      "input_path": "dense_hamiltonian_4_24.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 25,
+      "slug": "dense4_seed0_25",
+      "file_sha256": "63fd07011974c3bf04d8aa5b87b38d54e321e747a93c5b34ac8dffbd2110fd28",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.7219541849577682,
+      "input_path": "dense_hamiltonian_4_25.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 26,
+      "slug": "dense4_seed0_26",
+      "file_sha256": "b7cc40bfd99188ff67dacb99a87db9b7c57a370b4288e1ada1284aab5f8dfc90",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.2002724147665773,
+      "input_path": "dense_hamiltonian_4_26.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 27,
+      "slug": "dense4_seed0_27",
+      "file_sha256": "999dcd8d8461e38e523716bcad3865c032b7ac633a373d0e31ef434e9ca66125",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.4538675740353977,
+      "input_path": "dense_hamiltonian_4_27.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 28,
+      "slug": "dense4_seed0_28",
+      "file_sha256": "5ccc4e97473e7a17ec508be6d682cdbd870473951f1bb29c5838dcea137977ed",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5516734469423175,
+      "input_path": "dense_hamiltonian_4_28.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 29,
+      "slug": "dense4_seed0_29",
+      "file_sha256": "c84f367bb34f38c9e827fe1b78b74d6188fb27c324539fc7b79b91838fea11e8",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5528415565963538,
+      "input_path": "dense_hamiltonian_4_29.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 30,
+      "slug": "dense4_seed0_30",
+      "file_sha256": "fa0ef447e486074a72f660350bc836c95c7b58e4d667f59ea97552d57ae3a9c1",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.6829153517924564,
+      "input_path": "dense_hamiltonian_4_30.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 31,
+      "slug": "dense4_seed0_31",
+      "file_sha256": "6068bc7047ef13972522fc9f17df7b694bea0a713e053f356e90c3e0294b55fe",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.1257391111354988,
+      "input_path": "dense_hamiltonian_4_31.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 32,
+      "slug": "dense4_seed0_32",
+      "file_sha256": "405dcb5894424000461de737e07865be0fd44bf36d76092c39511befde87f941",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.1746630310088755,
+      "input_path": "dense_hamiltonian_4_32.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 33,
+      "slug": "dense4_seed0_33",
+      "file_sha256": "f1f1b43266e65ce0e82ebe89cbfaee20464665ea708d53fe092cae4ed537a7a4",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.585172221115682,
+      "input_path": "dense_hamiltonian_4_33.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 34,
+      "slug": "dense4_seed0_34",
+      "file_sha256": "2c4b302d226fb97481cb5c1dd8ec898de298a619f5893fbf41c38933392ce847",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3527662729314773,
+      "input_path": "dense_hamiltonian_4_34.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 35,
+      "slug": "dense4_seed0_35",
+      "file_sha256": "0e1ca8c7ab8ba32a30abf2bbb70bc1932866ac49aae6003fa4ff39f07982c6a6",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.7374735111429798,
+      "input_path": "dense_hamiltonian_4_35.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 36,
+      "slug": "dense4_seed0_36",
+      "file_sha256": "b3e89e3ff805ea130a6af42c669f33a454fed174a0712f649313c8e42c478e69",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3837119172743393,
+      "input_path": "dense_hamiltonian_4_36.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 37,
+      "slug": "dense4_seed0_37",
+      "file_sha256": "486420c3da6a82002c996231dd3636309094d4d5e55105a9a5d7b49ea12c2f3e",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.1971708108363883,
+      "input_path": "dense_hamiltonian_4_37.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 38,
+      "slug": "dense4_seed0_38",
+      "file_sha256": "b65831e6ecd1f643f68e975af3ce104574e88a75269ae576d3ddec4b44975a3c",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.321150380247249,
+      "input_path": "dense_hamiltonian_4_38.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 39,
+      "slug": "dense4_seed0_39",
+      "file_sha256": "81d59e69b65ac5adac0929a00812b5336b2d1c43483e40b48c643b94f096b542",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5255438385012798,
+      "input_path": "dense_hamiltonian_4_39.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 40,
+      "slug": "dense4_seed0_40",
+      "file_sha256": "9bfd8664887d022d7809c9bc5e1975eab5ebaa9bf5d4edb3ede8fb7bad9e2a94",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.444638954757163,
+      "input_path": "dense_hamiltonian_4_40.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 41,
+      "slug": "dense4_seed0_41",
+      "file_sha256": "3550eab80fc023897819d36f028b40e73bd343a0d233a558599770ead5250c8b",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5366464266747282,
+      "input_path": "dense_hamiltonian_4_41.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 42,
+      "slug": "dense4_seed0_42",
+      "file_sha256": "4582acee012b6bbc5d711d469d311d5af237ea1e866b6ddd3478b6008df9d503",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5272849591663473,
+      "input_path": "dense_hamiltonian_4_42.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 43,
+      "slug": "dense4_seed0_43",
+      "file_sha256": "106b836b887a388af86d5b356a9a3f4a87ba4c48c4075848b19fb9726fdff608",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.4449974762739406,
+      "input_path": "dense_hamiltonian_4_43.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 44,
+      "slug": "dense4_seed0_44",
+      "file_sha256": "30a9430d8ec9524ec8420c09310b12b7349a6af8060943b43083321a9835a0b0",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.348526085278916,
+      "input_path": "dense_hamiltonian_4_44.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 45,
+      "slug": "dense4_seed0_45",
+      "file_sha256": "0825b09f5f09e0d7a9c3f212c571e107ed6beb32ed3dfe67bd6f199c65d3b59b",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.3677673477591052,
+      "input_path": "dense_hamiltonian_4_45.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 46,
+      "slug": "dense4_seed0_46",
+      "file_sha256": "929c60d2daa406f149c4345a543a1e41375f48e40c9333a66674a8a91d5f453d",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.7338319571770162,
+      "input_path": "dense_hamiltonian_4_46.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 47,
+      "slug": "dense4_seed0_47",
+      "file_sha256": "90bf20b1996bda9780e3a2a1703f1d9ddd2c28187e854d5c65f6eb8fe54052ca",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.4404616187372703,
+      "input_path": "dense_hamiltonian_4_47.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 48,
+      "slug": "dense4_seed0_48",
+      "file_sha256": "a4a754b74ed189469b5e174a051f1fb540dcbbf727ebe4c172853f58034e58a1",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.5794690354782706,
+      "input_path": "dense_hamiltonian_4_48.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 49,
+      "slug": "dense4_seed0_49",
+      "file_sha256": "75766a6db13bf0378ef7682390126ca3e5a24761155a3cc9123acbf56e432413",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.7196806165331613,
+      "input_path": "dense_hamiltonian_4_49.npy"
+    },
+    {
+      "benchmark": "dense",
+      "instance": 50,
+      "slug": "dense4_seed0_50",
+      "file_sha256": "5aed96e10ab6d8c6436f5f10b04a871004ab3b43d91b91a0333478decb4c22a8",
+      "state_file_sha256": "c524a2d52b13c42a3db9e541a7af9ee11cfed32e78412a0c0e0f858adf35378d",
+      "target_expectation": 1.454754254452706,
+      "input_path": "dense_hamiltonian_4_50.npy"
+    }
+  ]
+}

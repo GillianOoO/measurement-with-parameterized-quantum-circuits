@@ -1,0 +1,20 @@
+{
+  "molecule": "BeH2",
+  "method": "SRDD",
+  "mode": "certified",
+  "T": 3000,
+  "rmse": 0.019807835317880988,
+  "analytic_rmse": 0.01794380615856477,
+  "variance": 0.00032198017903790096,
+  "bias": -6.467193891246392e-07,
+  "Kdd": 20,
+  "K_set": 21,
+  "active": 21,
+  "depth": 3,
+  "cnot_count": 72,
+  "cnot_depth": 12,
+  "required_001": 9660,
+  "K_eps": 21,
+  "target": -19.04504960280776,
+  "loss": 0.03708667332487021
+}

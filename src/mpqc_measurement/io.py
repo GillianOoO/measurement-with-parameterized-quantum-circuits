@@ -9,7 +9,7 @@ from typing import Any
 
 import numpy as np
 
-from .models import DecompositionResult, ElectronicIntegrals, HamiltonianData
+from .models import DecompositionResult, HamiltonianData
 from .pauli import pauli_terms_to_dense
 
 
@@ -78,31 +78,13 @@ def load_hamiltonian(
     elif suffix == ".npz":
         with np.load(source, allow_pickle=False) as archive:
             keys = set(archive.keys())
-            if {"one_body", "two_body_chemist"}.issubset(keys) or {
-                "one_body",
-                "eri_chemist",
-            }.issubset(keys):
-                two_key = "two_body_chemist" if "two_body_chemist" in archive else "eri_chemist"
-                if "n_electrons" not in archive:
-                    raise ValueError("electronic-integral NPZ requires n_electrons")
-                n_electrons = np.asarray(archive["n_electrons"])
-                electronic = ElectronicIntegrals(
-                    constant=np.asarray(archive.get("constant", 0.0)),
-                    one_body=np.asarray(archive["one_body"]),
-                    two_body_chemist=np.asarray(archive[two_key]),
-                    n_electrons=n_electrons,
-                )
-                from .electronic import electronic_hamiltonian_dense
-
-                matrix = electronic_hamiltonian_dense(electronic)
-                particle_number = n_electrons if particle_number is None else particle_number
-                source_format = "electronic-integrals-npz"
-            else:
-                key = "hamiltonian" if "hamiltonian" in archive else "H"
-                if key not in archive:
-                    raise ValueError("NPZ requires hamiltonian/H or electronic integral keys")
-                matrix = np.asarray(archive[key], dtype=np.complex128)
-                source_format = "dense-npz"
+            if "one_body" in keys or "one_body_integrals" in keys:
+                raise ValueError("Use load_integrals or run_srdd for electronic integrals")
+            key = "hamiltonian" if "hamiltonian" in archive else "H"
+            if key not in archive:
+                raise ValueError("GPD NPZ requires hamiltonian/H")
+            matrix = np.asarray(archive[key], dtype=np.complex128)
+            source_format = "dense-npz"
             state = external_state
             if state is None and "state" in archive:
                 state = np.asarray(archive["state"], dtype=np.complex128)

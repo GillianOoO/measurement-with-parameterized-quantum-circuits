@@ -1,54 +1,38 @@
-"""Rebuild current figures from published code and hash-verified bundled data."""
-
-from __future__ import annotations
-
-import argparse
-import hashlib
-import json
+"""Build the certified molecular plots and both four-qubit comparison panels."""
 from pathlib import Path
-import subprocess
-import sys
+import argparse
+import os
+from tables import ROOT, BIG, METHODS, prepare, write
 
-HERE = Path(__file__).resolve().parent
-BUNDLE = HERE / "reproduction"
-
-
-def verify_bundle(*, check_inputs=True):
-    manifest = json.loads((BUNDLE / "bundle_manifest.json").read_text(encoding="utf-8"))
-    files = dict(manifest["files"])
-    if check_inputs:
-        files.update(json.loads((BUNDLE / manifest["required_inputs"]).read_text())["files"])
-    for relative, expected in files.items():
-        source = (BUNDLE / relative).resolve()
-        if not source.is_relative_to(BUNDLE.resolve()):
-            raise ValueError(f"Invalid bundle path: {relative}")
-        if not source.is_file():
-            raise FileNotFoundError(f"Missing input {relative}. Run python manuscript_data_gen/materialize_data.py first.")
-        if hashlib.sha256(source.read_bytes()).hexdigest() != expected:
-            raise ValueError(f"Bundle hash mismatch: {relative}")
-    return len(files)
+os.environ.setdefault("MPLCONFIGDIR",str(ROOT/'build/matplotlib'))
+import plotting_backend as base
+import layouts, layout_error, layout_variance
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--output", type=Path, default=HERE.parent / "build/manuscript")
-    parser.add_argument("--figures", nargs="+", choices=("2", "3", "4", "5", "s1"))
-    parser.add_argument("--skip-reference-check", action="store_true",
-                        help="Allow renderer/font differences; the result is marked RENDERED_UNCHECKED.")
-    args = parser.parse_args()
-    print(f"Verified code and local inputs: {verify_bundle()} files", flush=True)
-    command = [sys.executable, str(BUNDLE / "reproduce_manuscript_figures.py"),
-               "--output", str(args.output.resolve())]
-    if args.figures:
-        command.extend(["--figures", *args.figures])
-    if args.skip_reference_check:
-        command.append("--skip-reference-check")
-    subprocess.run(command, check=True)
-    if not args.figures:
-        subprocess.run([sys.executable,
-                        str(BUNDLE / "code/analysis/rebuild_manuscript_tables.py"),
-                        "--output", str(args.output.resolve() / "tables")], check=True)
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--output", type=Path, default=ROOT/"build/manuscript")
+    parser.add_argument("--tables-only", action="store_true")
+    dest=(args:=parser.parse_args()).output
+    tab,v,res,inv,random,mix=prepare(dest/"data")
+    if args.tables_only:
+        return
+    base.configure()
+    x=sorted({i[3] for i in tab if i[2]=='scan'})
+    budgets=sorted({i[3] for i in tab if i[2]=='budget' and i[0]=='H4'})
+    values={k:[tab['H4',k,'scan',r] for r in x] for k in METHODS if k!='FC-IMA'}
+    fixed={(m,k):[tab[m,k,'budget',t] for t in budgets] for m in ('H4','H6') for k in values}
+    layouts.fig2(dest,x,values,budgets,fixed)
+    emp=[dict(molecule=m,method=k,curve='error_vs_measurements' if s=='budget' else 'error_vs_depolarizing_rate',
+              x=x,y=y) for (m,k,s,x),y in sorted(tab.items()) if m in BIG]
+    assert len(emp)==150
+    layouts.fig3(dest,emp,inv)
+    layouts.fig4(dest,res)
+    bias=layout_variance.render(dest,random,v)
+    write(dest/'data/supp_absolute_bias.csv',bias)
+    layout_error.render(dest,mix)
+    print("Built five figures and their data in", dest.resolve())
 
 
-if __name__ == "__main__":
+if __name__=='__main__':
     main()

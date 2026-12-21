@@ -1,3 +1,4 @@
+import importlib.util
 import unittest
 import warnings
 
@@ -38,6 +39,7 @@ class GPDTests(unittest.TestCase):
                 GPDConfig(max_terms=1, steps=1, calibrate=False),
             )
 
+    @unittest.skipUnless(importlib.util.find_spec("jax"), "optional JAX backend")
     def test_seeded_dense_smoke_and_allocation(self):
         x = np.asarray([[0, 1], [1, 0]], dtype=np.complex128)
         z = np.diag([1.0, -1.0])
@@ -68,6 +70,7 @@ class GPDTests(unittest.TestCase):
             atol=2.0e-10,
         )
 
+    @unittest.skipUnless(importlib.util.find_spec("jax"), "optional JAX backend")
     def test_nontrivial_frontier_contains_scalar_candidate(self):
         matrix = np.diag([-1.0, -0.2, 0.4, 1.3])
         frontier = build_gpd_frontier(

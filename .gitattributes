@@ -1,2 +1,9 @@
-# Frozen audit hashes include the original line endings of CSV/JSON/code files.
-manuscript_data_gen/reproduction/** -text whitespace=trailing-space,space-before-tab,cr-at-eol
+* text=auto eol=lf
+*.npz binary
+*.npy binary
+*.gz binary
+*.xz binary
+*.zip binary
+*.png binary
+*.pdf binary
+*.csv -text whitespace=cr-at-eol

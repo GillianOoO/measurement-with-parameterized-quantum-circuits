@@ -9,7 +9,7 @@ from mpqc_measurement.api import run_srdd
 from mpqc_measurement.io import load_hamiltonian, save_result
 from mpqc_measurement.models import ElectronicIntegrals, HamiltonianData
 from mpqc_measurement.pauli import dense_to_pauli, pauli_terms_to_dense
-from mpqc_measurement.srdd import SRDDConfig, fit_srdd
+from mpqc_measurement.srdd import load_integrals
 
 
 class PauliAndIOTests(unittest.TestCase):
@@ -35,16 +35,9 @@ class PauliAndIOTests(unittest.TestCase):
             source = root / "hamiltonian.json"
             source.write_text(json.dumps(payload), encoding="utf-8")
             data = load_hamiltonian(source)
-            result = fit_srdd(data, 20, SRDDConfig(calibrate=False))
-            result_path = save_result(result, root / "result")
-            self.assertTrue(result_path.exists())
-            stored = json.loads(result_path.read_text(encoding="utf-8"))
-            self.assertEqual(stored["method"], "SRDD")
-            self.assertEqual(sum(row["shots"] for row in stored["fragments"]), 20)
-            with np.load(root / "result" / "approximation.npz", allow_pickle=False) as archive:
-                np.testing.assert_allclose(
-                    archive["approximate_hamiltonian"], result.approximate_hamiltonian
-                )
+            self.assertEqual(data.matrix.shape, (4, 4))
+            with self.assertRaises(TypeError):
+                run_srdd(data, 20, output=root / "design")
 
     def test_pauli_json_version_order_and_coefficients_fail_closed(self):
         valid = {
@@ -107,45 +100,20 @@ class PauliAndIOTests(unittest.TestCase):
                 electronic=electronic,
             )
 
-    def test_array_input_loads_state_path_and_rejects_fractional_shots(self):
-        matrix = np.diag([1.0, -1.0])
-        state = np.asarray([1.0, 1.0], dtype=np.complex128) / np.sqrt(2.0)
-        with tempfile.TemporaryDirectory() as temporary:
-            state_path = Path(temporary) / "state.npy"
-            np.save(state_path, state)
-            result = run_srdd(
-                matrix,
-                20,
-                state=state_path,
-                config=SRDDConfig(calibrate=False),
-            )
-            np.save(state_path, np.asarray([np.nan, 1.0]))
-            with self.assertRaisesRegex(ValueError, "finite"):
-                run_srdd(
-                    matrix,
-                    20,
-                    state=state_path,
-                    config=SRDDConfig(calibrate=False),
-                )
-        self.assertIsNotNone(result.error.state_rmse)
-        with self.assertRaisesRegex(ValueError, "positive integer"):
-            run_srdd(matrix, 1.9, config=SRDDConfig(calibrate=False))
+    def test_dense_inputs_never_fall_back_to_srdd(self):
+        with tempfile.TemporaryDirectory() as temp:
+            with self.assertRaises(TypeError):
+                run_srdd(np.eye(4), 20, output=temp)
+            with self.assertRaisesRegex(ValueError, "positive integer"):
+                run_srdd("H4", 1.9, output=temp)
 
     def test_save_result_refuses_a_nonempty_directory(self):
-        result = fit_srdd(
-            HamiltonianData(np.diag([1.0, -1.0])),
-            10,
-            SRDDConfig(calibrate=False),
-        )
-        with tempfile.TemporaryDirectory() as temporary:
-            output = Path(temporary) / "result"
-            output.mkdir()
-            sentinel = output / "keep.txt"
-            sentinel.write_text("do not overwrite", encoding="utf-8")
+        with tempfile.TemporaryDirectory() as temp:
+            sentinel = Path(temp) / "keep.txt"
+            sentinel.write_text("keep")
             with self.assertRaises(FileExistsError):
-                save_result(result, output)
-            self.assertEqual(sentinel.read_text(encoding="utf-8"), "do not overwrite")
-            self.assertEqual([path.name for path in output.iterdir()], ["keep.txt"])
+                run_srdd("H4", 500, output=temp)
+            self.assertEqual(sentinel.read_text(), "keep")
 
     def test_electronic_npz_input(self):
         with tempfile.TemporaryDirectory() as temporary:
@@ -157,12 +125,11 @@ class PauliAndIOTests(unittest.TestCase):
                 two_body_chemist=np.zeros((2, 2, 2, 2)),
                 n_electrons=2,
             )
-            data = load_hamiltonian(source)
-            self.assertEqual(data.source_format, "electronic-integrals-npz")
-            self.assertEqual(data.n_qubits, 4)
-            self.assertEqual(data.particle_number, 2)
-            self.assertIsNotNone(data.electronic)
-            self.assertAlmostEqual(data.electronic.constant, 0.1)
+            data = load_integrals(source)
+            self.assertEqual(data.n_electrons, 2)
+            self.assertAlmostEqual(data.constant, 0.1)
+            with self.assertRaisesRegex(ValueError,"load_integrals"):
+                load_hamiltonian(source)
 
 
 if __name__ == "__main__":

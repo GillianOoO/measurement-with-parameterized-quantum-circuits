@@ -1,0 +1,6 @@
+{
+  "molecule": "N2",
+  "number_spatial_orbitals": 10,
+  "number_electrons": 14,
+  "fci_ground_energy_hartree": -107.44361478736064
+}

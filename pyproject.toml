@@ -1,13 +1,13 @@
 [build-system]
-requires = ["setuptools>=69", "wheel"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "mpqc-measurement"
-version = "0.1.0"
-description = "GPD and SRDD Hamiltonian measurement decompositions with fixed-shot error estimates"
+version = "0.2.0"
+description = "Certified molecular SRDD preprocessing and independent GPD benchmarks"
 readme = "README.md"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11"
 dependencies = [
   "numpy>=1.26,<3",
   "scipy>=1.11,<2",
@@ -18,13 +18,15 @@ gpd = ["jax[cpu]>=0.4.38,<0.7"]
 artifacts = [
   "matplotlib>=3.8,<4",
 ]
-dev = []
+benchmarks = ["numba>=0.61", "pandas>=2", "qiskit>=2.2,<3"]
 
 [project.scripts]
 mpqc-measure = "mpqc_measurement.cli:main"
 
 [tool.setuptools]
-package-dir = {"" = "src"}
+packages = ["mpqc_measurement", "molecular", "molecular.small", "molecular.large"]
+package-dir = {mpqc_measurement = "src/mpqc_measurement"}
 
-[tool.setuptools.packages.find]
-where = ["src"]
+[tool.setuptools.package-data]
+"molecular.small" = ["inputs/*"]
+"molecular.large" = ["inputs/*", "benchmark/*/*"]

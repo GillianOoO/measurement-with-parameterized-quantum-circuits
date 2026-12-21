@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.2.0 — 2026-12-21
+
+- Replace the dense molecular SRDD path with integral-only fitting, polynomial moment calculations and certified diagonal ranges. The public API returns a frozen design directory and integer allocations.
+- Ship the corresponding 75 molecular SRDD points, updated control experiments and five figure builders. Retire the previous numerical archives.
+- Add the 50 sparse and 50 dense four-qubit instances, seven methods, fitting code and 245,000 estimates.
+- Keep GPD and explicit small-system evaluation separate from the molecular preprocessing guarantee.
+
 ## Current experiment release, 2026-11-11
 
 - Add the completed 50-sparse/50-dense experiment with lossless inputs,

@@ -1,0 +1,6 @@
+{
+  "molecule": "BeH2",
+  "number_spatial_orbitals": 7,
+  "number_electrons": 6,
+  "fci_ground_energy_hartree": -19.04504960280776
+}

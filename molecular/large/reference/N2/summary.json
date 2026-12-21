@@ -1,0 +1,20 @@
+{
+  "molecule": "N2",
+  "method": "SRDD",
+  "mode": "certified",
+  "T": 3000,
+  "rmse": 0.031162954614925423,
+  "analytic_rmse": 0.03405377001019381,
+  "variance": 0.0011596592476120916,
+  "bias": -2.072458332631061e-06,
+  "Kdd": 55,
+  "K_set": 56,
+  "active": 56,
+  "depth": 3,
+  "cnot_count": 108,
+  "cnot_depth": 12,
+  "required_001": 34790,
+  "K_eps": 41,
+  "target": -107.44361478736064,
+  "loss": 0.19078354463502578
+}

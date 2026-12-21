@@ -1,0 +1,15 @@
+benchmark,method,settings
+sparse,OGM,9.5
+sparse,SG,9.54
+sparse,Derand,14.24
+sparse,AP,39.471199999999996
+sparse,LCS,81.0
+sparse,SRDD,9.82
+sparse,GPD,8.18
+dense,OGM,42.74
+dense,SG,42.96
+dense,Derand,50.94
+dense,AP,80.99520000000001
+dense,LCS,81.0
+dense,SRDD,41.98
+dense,GPD,15.12

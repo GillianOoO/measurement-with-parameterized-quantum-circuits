@@ -10,7 +10,7 @@ from .allocation import require_positive_integer
 from .gpd import GPDConfig, fit_gpd
 from .io import load_hamiltonian, load_state, save_result
 from .models import DecompositionResult, HamiltonianData
-from .srdd import SRDDConfig, fit_srdd
+from .srdd import SRDDConfig, SRDDResult, fit_srdd
 
 
 InputHamiltonian = HamiltonianData | np.ndarray | str | Path
@@ -73,29 +73,18 @@ def run_gpd(
     return result
 
 
-def run_srdd(
-    source: InputHamiltonian,
-    shots: int,
-    *,
-    state: np.ndarray | str | Path | None = None,
-    particle_number: int | None = None,
-    config: SRDDConfig | None = None,
-    output: str | Path | None = None,
-) -> DecompositionResult:
-    total_shots = require_positive_integer(shots, name="shots")
-    data = _coerce(source, state=state, particle_number=particle_number)
-    result = fit_srdd(data, total_shots, config)
-    if output is not None:
-        save_result(result, output)
-    return result
+def run_srdd(source, shots: int, *, output: str | Path, particle_number=None,
+             config: SRDDConfig | None = None) -> SRDDResult:
+    """Freeze a certified design, without reading a benchmark state."""
+    return fit_srdd(source, shots, config, output=output, particle_number=particle_number)
 
 
 def decompose(
-    source: InputHamiltonian,
+    source,
     algorithm: str,
     shots: int,
     **kwargs,
-) -> DecompositionResult:
+) -> DecompositionResult | SRDDResult:
     normalized = str(algorithm).strip().lower()
     if normalized == "gpd":
         return run_gpd(source, shots, **kwargs)

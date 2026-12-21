@@ -1,4 +1,4 @@
-"""Pauli input conversion and the SRDD universal residual completion."""
+"""Conversions for explicit small GPD inputs."""
 
 from __future__ import annotations
 
@@ -8,7 +8,7 @@ from collections.abc import Iterable, Sequence
 
 import numpy as np
 
-from .models import Fragment
+
 
 
 I2 = np.eye(2, dtype=np.complex128)
@@ -71,92 +71,3 @@ def dense_to_pauli(
         if abs(coefficient.real) > coefficient_tolerance:
             terms.append((word, float(coefficient.real)))
     return terms
-
-
-def _compatible(pattern: list[str], word: str) -> bool:
-    return all(left == "I" or right == "I" or left == right for left, right in zip(pattern, word))
-
-
-def _merge_pattern(pattern: list[str], word: str) -> list[str]:
-    return [right if left == "I" else left for left, right in zip(pattern, word)]
-
-
-def group_product_paulis(
-    terms: Sequence[tuple[str, float]],
-) -> list[tuple[str, list[tuple[str, float]]]]:
-    """Deterministic coefficient-sorted qubit-wise commuting grouping."""
-    ordered = sorted(
-        ((str(word).upper(), float(coefficient)) for word, coefficient in terms),
-        key=lambda item: (-abs(item[1]), item[0]),
-    )
-    groups: list[tuple[list[str], list[tuple[str, float]]]] = []
-    for word, coefficient in ordered:
-        if set(word) == {"I"}:
-            continue
-        placed = False
-        for index, (pattern, members) in enumerate(groups):
-            if _compatible(pattern, word):
-                groups[index] = (_merge_pattern(pattern, word), [*members, (word, coefficient)])
-                placed = True
-                break
-        if not placed:
-            groups.append((list(word), [(word, coefficient)]))
-    output = []
-    for pattern, members in groups:
-        basis = "".join("Z" if symbol == "I" else symbol for symbol in pattern)
-        output.append((basis, members))
-    return output
-
-
-def basis_change_unitary(basis: str) -> np.ndarray:
-    local = {
-        "X": HADAMARD,
-        "Y": HADAMARD @ S_DAGGER,
-        "Z": I2,
-    }
-    normalized = str(basis).upper()
-    if not normalized or any(symbol not in local for symbol in normalized):
-        raise ValueError(f"invalid product-Pauli basis {basis!r}")
-    return kron_all([local[symbol] for symbol in normalized])
-
-
-def group_fragment(
-    basis: str, members: Sequence[tuple[str, float]], *, label: str
-) -> Fragment:
-    n_qubits = len(basis)
-    dimension = 2**n_qubits
-    diagonal = np.zeros(dimension, dtype=float)
-    for index in range(dimension):
-        bits = f"{index:0{n_qubits}b}"
-        value = 0.0
-        for word, coefficient in members:
-            eigenvalue = 1.0
-            for bit, symbol in zip(bits, word):
-                if symbol != "I" and bit == "1":
-                    eigenvalue *= -1.0
-            value += float(coefficient) * eigenvalue
-        diagonal[index] = value
-    return Fragment(
-        unitary=basis_change_unitary(basis),
-        diagonal=diagonal,
-        label=label,
-        metadata={"basis": basis, "pauli_terms": list(members)},
-    )
-
-
-def universal_completion_frontier(
-    matrix: np.ndarray,
-    *,
-    coefficient_tolerance: float = 1.0e-12,
-) -> tuple[float, list[Fragment]]:
-    """Return identity coefficient and ordered product-Pauli residual groups."""
-    terms = dense_to_pauli(matrix, coefficient_tolerance=coefficient_tolerance)
-    identity_word = "I" * int(round(math.log2(len(matrix))))
-    constant = sum(coefficient for word, coefficient in terms if word == identity_word)
-    nonidentity = [(word, coefficient) for word, coefficient in terms if word != identity_word]
-    groups = group_product_paulis(nonidentity)
-    fragments = [
-        group_fragment(basis, members, label=f"residual-group-{index:03d}")
-        for index, (basis, members) in enumerate(groups, start=1)
-    ]
-    return float(constant), fragments

@@ -1,0 +1,13 @@
+{
+  "molecule": "BeH2",
+  "electrons": 6,
+  "spatial_orbitals": 7,
+  "constant": 0.0,
+  "input_sha256": "a04b79ac0debc88baaa87770df2a8ee2461316148418ae87aba05dd5ca1e349e",
+  "seed_namespace": "beh2-archived-jw-fullspace-srcdf-vs-pauli-shallow-collector-v3",
+  "files": {
+    "selected.csv": "a95b90b6a9850b544cf79b0fadc1422592dac535509214795d95c01f38eb65c6",
+    "weight_fit.json": "0be9e241c9881620b27a0f5ba6055fd2d0b8b6c29c85b5268ee2d6472efe6f82",
+    "K20.npz": "3766ccc3d05aa9921c23859893e1da226b597d1ac5b1656e8cc85307ea85a6de"
+  }
+}

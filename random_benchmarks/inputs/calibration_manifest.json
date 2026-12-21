@@ -1,0 +1,14 @@
+{
+  "design": "complete-nonduplicated-determinant-plus-four-phase-pair",
+  "determinant_probe_count": 16,
+  "group_disjoint_splits": true,
+  "pair_group_count": 120,
+  "probe_array_sha256": "99d5eee207c84f6fd075b275ce26916cd270be7a95332e5b14148e850907f47a",
+  "probe_count": 496,
+  "seed": 918273,
+  "state_split_counts": {
+    "test": 99,
+    "train": 298,
+    "validation": 99
+  }
+}

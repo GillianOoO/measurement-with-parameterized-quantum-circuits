@@ -81,20 +81,29 @@ def build_parser() -> argparse.ArgumentParser:
     gpd.add_argument("--odd-open-chain", action="store_true")
     gpd.add_argument("--progress", action="store_true")
 
-    srdd = subparsers.add_parser("srdd", help="run SRDD or its universal wrapper")
-    _common(srdd)
-    srdd.add_argument("--rank-grid", type=int, nargs="+", default=tuple(range(1, 11)))
-    srdd.add_argument("--depth-grid", type=int, nargs="+", default=(1, 2, 3))
-    srdd.add_argument("--rho", type=float, default=1.0e-6)
-    srdd.add_argument("--cycles", type=int, default=4)
-    srdd.add_argument("--angle-steps", type=int, default=20)
-    srdd.add_argument("--seed", type=int, default=20260826)
+    srdd = subparsers.add_parser("srdd", help="certified molecular preprocessing")
+    srdd.add_argument("input", help="H4, H6, BeH2, N2, H4 scan ID or integral NPZ")
+    srdd.add_argument("--shots", type=int, required=True)
+    srdd.add_argument("--output", type=Path, required=True)
+    srdd.add_argument("--rank-grid", type=int, nargs="+")
+    srdd.add_argument("--workers", type=int, default=1)
+    srdd.add_argument("--particle-number", type=int)
     return parser
 
 
 def main() -> None:
     args = build_parser().parse_args()
     if args.command == "validate":
+        if args.input.suffix.lower() == ".npz":
+            import numpy as np
+            with np.load(args.input, allow_pickle=False) as z:
+                is_integral = "one_body" in z or "one_body_integrals" in z
+            if is_integral:
+                from .srdd import load_integrals
+                data = load_integrals(args.input, args.particle_number)
+                print(json.dumps(dict(valid=True, orbitals=len(data.one_body),
+                                      electrons=data.n_electrons, electronic_integrals=True)))
+                return
         data = load_hamiltonian(
             args.input, state_path=args.state, particle_number=args.particle_number
         )
@@ -139,24 +148,13 @@ def main() -> None:
             output=args.output,
         )
     else:
-        config = SRDDConfig(
-            rank_grid=tuple(args.rank_grid),
-            depth_grid=tuple(args.depth_grid),
-            rho=args.rho,
-            cycles=args.cycles,
-            angle_steps=args.angle_steps,
-            seed=args.seed,
-            calibrate=not args.no_calibrate,
-            calibration_seed=args.calibration_seed,
-        )
-        result = run_srdd(
-            args.input,
-            args.shots,
-            state=args.state,
-            particle_number=args.particle_number,
-            config=config,
-            output=args.output,
-        )
+        cfg = SRDDConfig(tuple(args.rank_grid) if args.rank_grid else None, args.workers)
+        result = run_srdd(args.input, args.shots, output=args.output,
+                          particle_number=args.particle_number, config=cfg)
+        print(json.dumps(dict(method="SRDD", range_policy="certified", rank=result.rank,
+                              depth=result.depth, shots=result.shots, allocation=result.allocation,
+                              loss=result.loss, design=str(result.design)), indent=2))
+        return
     print(json.dumps(_summary(result, args.output / "result.json"), indent=2))
 
 

@@ -1,0 +1,3 @@
+reference/**/*.csv text eol=lf
+reference/**/*.json text eol=lf
+*.npz binary

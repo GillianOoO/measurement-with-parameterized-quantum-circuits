@@ -1,0 +1,29 @@
+{
+  "calibration_shots": [
+    100,
+    200,
+    300,
+    500,
+    800,
+    1200,
+    2000,
+    3000
+  ],
+  "calibration_sizes": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
+  "sampling_ratio_threshold": 1.3887156761187234e-14,
+  "target_state_used": false,
+  "training_states": 300,
+  "weight_approximation": 0.010528071002446024,
+  "weight_sampling": 0.2553963238737276
+}

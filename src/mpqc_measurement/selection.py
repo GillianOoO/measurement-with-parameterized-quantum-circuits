@@ -1,4 +1,4 @@
-"""Stabilizer-calibrated balanced fixed-shot selection shared by GPD and SRDD."""
+"""Stabilizer-calibrated balanced fixed-shot selection for explicit GPD inputs."""
 
 from __future__ import annotations
 
