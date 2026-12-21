@@ -1,5 +1,6 @@
 """Fresh small-molecule Pauli design, moments, and Monte Carlo results."""
 from common import *
+from functools import cache
 import time
 os.environ['MPLCONFIGDIR']=str(HOME/'temp/mpl')
 import pauli_design as legacy
@@ -7,11 +8,23 @@ import fixed_pauli as helpers
 from pauli_audit import IndependentBornAudit,seed_for,TS as LOGGRID
 FIXED=(100,200,300,500,800,1200,2000,3000)
 SCAN=DATA/'H4'
-def stable_seed(mol,label,method,T,series):
-    if series=='si_h4':return seed_for(mol,method,T)
-    if series=='scan':version='h4-gpd-srdd-identical-input-pauli-rerun-v1'
-    else:version='five-molecule-same-target-state-v7-hybrid-f-vs-pauli-v4'
-    raw='|'.join([version,label if series=='scan' else mol,method,str(T)]).encode()
+
+
+@cache
+def scan_seeds():
+    """Preserve the published H4 control streams for each scan geometry."""
+    with (SCAN / 'scan_seeds.csv').open(encoding='utf-8', newline='') as f:
+        return {(r['geometry'], r['method'], int(r['shots'])): int(r['seed'])
+                for r in csv.DictReader(f)}
+
+
+def stable_seed(mol, label, method, T, series):
+    if series == 'si_h4':
+        return seed_for(mol, method, T)
+    if series == 'scan':
+        return scan_seeds()[label, method, T]
+    version = 'five-molecule-same-target-state-v7-hybrid-f-vs-pauli-v4'
+    raw = '|'.join([version, mol, method, str(T)]).encode()
     return int.from_bytes(hashlib.sha256(raw).digest()[:4],'little')
 
 def run_case(mol,series,folder,R,budgets,reps):

@@ -1,6 +1,6 @@
 # Measurement with parameterized quantum circuits
 
-This release uses **certified polynomial preprocessing for molecular SRDD**. It includes the resulting designs, measurement data, reference tables and figure builders. The [sparse and dense benchmarks](random_benchmarks/README.md) include both algorithms, five Pauli controls and 100 four-qubit Hamiltonians.
+This repository provides **certified polynomial preprocessing for molecular SRDD**, the molecular control experiments and the numerical results for four molecular systems. The [data archive](archived_data/) preserves earlier input and result files separately from the package.
 
 ## Where to start
 
@@ -8,18 +8,14 @@ This release uses **certified polynomial preprocessing for molecular SRDD**. It 
 |---|---|---|
 | Fit H₄ and H₆ from electronic integrals | [Small molecular SRDD](molecular/small/README.md) | [45 curve points](molecular/small/results/curves.csv) |
 | Fit BeH₂ and N₂, or supply custom spatial integrals | [Large molecular SRDD](molecular/large/README.md) | [BeH₂](molecular/large/reference/BeH2/) · [N₂](molecular/large/reference/N2/) |
-| Reproduce the H₄ greedy projection decomposition (GPD) | [GPD comparison](molecular/gpd/README.md) | [Selected prefixes](molecular/gpd/results/selected_results.csv) |
 | Rebuild FC-IMA, OGM, SG and Derand | [Control implementations](molecular/baselines/README.md) | [255 control points](molecular/baselines/results/curves.csv) |
-| Run the sparse and dense ensembles | [Four-qubit SRDD](random_benchmarks/srdd/code/run.py) · [GPD](random_benchmarks/gpd/run_gpd.py) · [Pauli controls](random_benchmarks/pauli/run.py) | [Ensemble results](random_benchmarks/data/ensemble.csv) |
-| Rebuild the five numerical figures | [Figure guide](manuscript_data_gen/README.md) | [Molecular results](manuscript_data_gen/reference/molecular.csv) · [Resource table](manuscript_data_gen/reference/resources.csv) |
+| Rebuild the five molecular figures | [Figure guide](manuscript_data_gen/README.md) | [Molecular results](manuscript_data_gen/reference/molecular.csv) · [Resource table](manuscript_data_gen/reference/resources.csv) |
 
 ### Which complexity guarantee applies?
 
 Shallow Rotated-Density Decomposition (SRDD) starts from spatial integrals for real, spin-restricted closed-shell molecules. The fitting and selection stages work with orbital tensors, combinatorial traces, determinant actions and grouped stabilizer probes. Redistribution and integer allocation use the certified upper bound obtained by summing the absolute coefficients of the nonidentity diagonal Pauli terms. The one-body reference range is available from orbital eigenvalues. Preprocessing freezes rotations, diagonal coefficients and integer allocations before reading a benchmark state.
 
-The polynomial cost applies to this molecular preprocessing with polynomially bounded candidate grids and optimization budgets. Full benchmark-state simulation, the dense GPD comparison, and projection and residual completion on explicitly supplied random matrices have different resource requirements. These experiments use separate drivers.
-
-The earlier exhaustive molecular half-range implementation and its result archives have been removed from this release. This changes candidate selection and allocation. The values here can differ from manuscript versions that evaluate molecular half-ranges by exhaustive enumeration.
+The polynomial cost applies to molecular preprocessing with polynomially bounded candidate grids and optimization budgets. Benchmark-state simulation and noise sampling are separate evaluation steps.
 
 ### Reference values for the certified designs
 
@@ -30,11 +26,11 @@ The earlier exhaustive molecular half-range implementation and its result archiv
 | BeH₂ | 21 | 0.019808 | 9,660 |
 | N₂ | 56 | 0.031163 | 34,790 |
 
-The last column freezes the T = 3000 design and uses its conditional variance and signed bias. It is an extrapolation. The [supplementary comparison](manuscript_data_gen/reference/supplement_error.csv) includes 50 sparse and 50 dense instances evaluated at seven budgets. Each random point averages 50 instance-level RMSEs, each based on 50 independent estimates.
+The last column projects the required number of measurements from the conditional variance and signed bias of the design frozen at 3,000 measurements.
 
 ## Install and verify
 
-Run the following commands from the repository root in a virtual environment. The first two commands check the recorded data without retraining or GPU access. The figure command writes PDFs, PNGs and CSV tables to build/manuscript.
+Run these commands from the repository root in a virtual environment. Verification checks 30,900 recorded estimates across 330 molecular points. The figure builder writes PDFs, PNGs and six CSV tables to `build/manuscript`.
 
 ~~~sh
 python -m pip install -e ".[artifacts]"
@@ -43,7 +39,7 @@ python -B manuscript_data_gen/build_all.py --output build/manuscript
 python -B -m unittest discover -s tests
 ~~~
 
-The core API uses NumPy and SciPy. The optional gpd extra provides JAX for the general GPD API. The benchmarks extra adds Numba, pandas and Qiskit for control experiments. The H₄ GPD refit uses a separate CUDA implementation. Each experiment guide lists the tested versions and any additional dependencies. Use the full checkout for the reproduction scripts.
+The core API uses NumPy and SciPy. The `artifacts` extra installs Matplotlib for plotting. The `benchmarks` extra adds Numba, pandas and Qiskit for molecular controls.
 
 ### Run molecular preprocessing
 
@@ -61,12 +57,11 @@ print(design.design, design.allocation, design.loss)
 
 Use an empty output directory. A result contains an orbital design file, integer counts, factor count, chosen depth and loss. To score a bit string, combine the two spin occupations at each spatial orbital into a vector b. In a given setting evaluate ½ bᵀ Z b + bᵀ(x − ½ diag Z). Add the scalar contribution once. The small-case archive uses rotations, Z and x. The large-case archive uses u, z and linear. Consult each guide for details on the one-body terms and calibration rules.
 
-### Migration from the dense molecular API
+### Molecular inputs
 
-- The SRDD input is a benchmark name, a spatial-integral NPZ or an ElectronicIntegrals instance. A dense Hamiltonian or state vector cannot be passed to the molecular design stage.
+- Pass a benchmark name, a spatial-integral NPZ file or an `ElectronicIntegrals` instance to `run_srdd`. The molecular design stage works directly with integrals.
 - Use load_integrals for molecular input. The CLI also accepts --particle-number when an external integral file omits the electron count. The original one_body, two_body_chemist, constant and n_electrons NPZ convention remains supported.
 - The generic closed-shell path uses the large-molecule calibration rule on the specified grid. Use the named H4 and H6 presets for their particular calibration and completion rules. The benchmark grids have been independently checked. Custom ranks describe a finite search and may require extension.
-- Explicit GPD inputs remain available through run_gpd. The general-observable SRDD comparison for the random experiments is in [random_benchmarks](random_benchmarks/README.md).
 
 ## Paper and citation
 

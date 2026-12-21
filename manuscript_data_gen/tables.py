@@ -1,9 +1,8 @@
-"""Single join for all five manuscript figures, certified molecular inputs only."""
+"""Assemble the molecular tables from certified SRDD and control results."""
 from pathlib import Path
 import csv, math
 
 ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/'build/manuscript/data'
 BIG=('BeH2','N2')
 MOLS=('H4','H6',*BIG)
 METHODS=('SRDD','FC-IMA','OGM','SG','Derand')
@@ -62,10 +61,6 @@ def collect():
         p=folder/'noise.csv'
         for r in read(p):
             add(m,'SRDD','noise',r['p'],r['rmse'],r['repeat_count'],r['T'],p)
-    p=ROOT/'molecular/gpd/results/selected_results.csv'
-    for r in read(p):
-        add('H4','GPD','si_h4',r['shots'],r['empirical_error'],r['repeats'],r['shots'],p,
-            r['signed_bias'],r['variance'],r['selected_k'],target=r['exact_expectation'])
     p=ROOT/'molecular/baselines/results/curves.csv'
     for r in read(p):
         s=r['series']
@@ -96,23 +91,31 @@ def resources(data):
             for m in MOLS for k in METHODS if (d:=data.get((m,k,'budget',3000)))]
 
 
+def absolute_bias(rows):
+    """Return the absolute SRDD bias at the design chosen for each budget."""
+    bars = []
+    for row in rows:
+        if row['method'] != 'SRDD':
+            continue
+        molecule = row['molecule']
+        shots = row['T_total_shots']
+        bias = abs(row['signed_approximation_bias_hartree'])
+        variance = row['estimator_variance_hartree2']
+        if not math.isclose(row['analytic_MSE_hartree2'], variance + bias**2,
+                            rel_tol=1e-10, abs_tol=1e-14):
+            raise RuntimeError(f"Bias/MSE mismatch for {molecule}/T={shots}")
+        bars.append(dict(panel='abcd'[MOLS.index(molecule)], benchmark=molecule,
+                         method='SRDD', measurements=shots, absolute_bias=bias,
+                         instances=1, aggregation='absolute expectation difference'))
+    return sorted(bars, key=lambda r: (r['panel'], r['measurements']))
+
+
 def prepare(out):
     import numpy as np
     data=collect()
-    assert len(data)==338 and sum(key[1]=='SRDD' for key in data)==75
-    control=read(ROOT/'random_benchmarks/data/ensemble.csv')
-    assert len(control)==98
-    random=[]
-    mix=[]
-    for r in control:
-        b,k,t=r['benchmark'],r['method'],int(r['shots'])
-        random.append(dict(benchmark=b,method=k,shots=t,
-          mean_instance_state_dependent_variance_hartree2=r['mean_variance'],
-          mean_instance_absolute_approximation_bias=r['mean_absolute_bias']))
-        mix.append(dict(benchmark=b,method=k,measurements=t,error=r['mean_empirical_rmse']))
-    for (m,k,s,t),r in data.items():
-        if s=='si_h4':
-            mix.append(dict(benchmark=m,method=k,measurements=t,error=r['rmse']))
+    assert len(data)==330 and sum(key[1]=='SRDD' for key in data)==75
+    h4=[dict(benchmark=m,method=k,measurements=t,error=r['rmse'])
+        for (m,k,s,t),r in data.items() if m=='H4' and s=='si_h4']
     inv=[]
     for m in BIG:
         for k in METHODS:
@@ -121,12 +124,13 @@ def prepare(out):
                 inv.append(dict(molecule=m,method=k,curve=INVERSE,x=e,y=y,T_integer=math.ceil(y)))
     res=resources(data)
     var=variance(data)
-    assert len(res)==18 and len(var)==114 and len(inv)==1208 and len(mix)==138
+    bias=absolute_bias(var)
+    assert len(res)==18 and len(var)==114 and len(inv)==1208
+    assert len(h4)==32 and len(bias)==26
     write(out/'molecular.csv',[data[key] for key in sorted(data)])
     write(out/'molecular_variance.csv',var)
     write(out/'resources.csv',res)
     write(out/'inverse.csv',inv)
-    write(out/'supplement_error.csv',mix)
-    write(out/'settings.csv',[dict(benchmark=r['benchmark'],method=r['method'],settings=r['mean_settings'])
-                             for r in control if int(r['shots'])==25848])
-    return {i:r['rmse'] for i,r in data.items()},var,res,inv,random,mix
+    write(out/'supplement_error.csv',h4)
+    write(out/'supp_absolute_bias.csv',bias)
+    return {i:r['rmse'] for i,r in data.items()},var,res,inv,bias,h4

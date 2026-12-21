@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Remove the GPD implementations, explicit-matrix interface and four-qubit random-Hamiltonian programs. The CLI accepts molecular SRDD and integral validation.
+- Retain the earlier numerical records in [archived_data](archived_data/). Molecular verification now checks 330 points and 30,900 estimates independently.
+
 ## 0.2.0 — 2026-12-21
 
 - Replace the dense molecular SRDD path with integral-only fitting, polynomial moment calculations and certified diagonal ranges. The public API returns a frozen design directory and integer allocations.

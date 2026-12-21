@@ -1,8 +1,8 @@
-"""Build the certified molecular plots and both four-qubit comparison panels."""
+"""Build molecular SRDD and control figures and their plotting tables."""
 from pathlib import Path
 import argparse
 import os
-from tables import ROOT, BIG, METHODS, prepare, write
+from tables import ROOT, BIG, METHODS, prepare
 
 os.environ.setdefault("MPLCONFIGDIR",str(ROOT/'build/matplotlib'))
 import plotting_backend as base
@@ -14,7 +14,7 @@ def main():
     parser.add_argument("--output", type=Path, default=ROOT/"build/manuscript")
     parser.add_argument("--tables-only", action="store_true")
     dest=(args:=parser.parse_args()).output
-    tab,v,res,inv,random,mix=prepare(dest/"data")
+    tab,v,res,inv,bias,h4=prepare(dest/"data")
     if args.tables_only:
         return
     base.configure()
@@ -28,10 +28,9 @@ def main():
     assert len(emp)==150
     layouts.fig3(dest,emp,inv)
     layouts.fig4(dest,res)
-    bias=layout_variance.render(dest,random,v)
-    write(dest/'data/supp_absolute_bias.csv',bias)
-    layout_error.render(dest,mix)
-    print("Built five figures and their data in", dest.resolve())
+    layout_variance.render(dest,v,bias)
+    layout_error.render(dest,h4)
+    print("Built five molecular figures and their data in", dest.resolve())
 
 
 if __name__=='__main__':

@@ -1,0 +1,51 @@
+panel,benchmark,method,measurements,absolute_bias,instances,aggregation
+a,H4,SRDD,100,0.07009421585762832,1,absolute expectation difference
+a,H4,SRDD,200,0.07009421585762832,1,absolute expectation difference
+a,H4,SRDD,300,2.723760073042314e-06,1,absolute expectation difference
+a,H4,SRDD,500,2.723760073042314e-06,1,absolute expectation difference
+a,H4,SRDD,800,2.723760073042314e-06,1,absolute expectation difference
+a,H4,SRDD,1200,2.723760073042314e-06,1,absolute expectation difference
+a,H4,SRDD,2000,2.723760073042314e-06,1,absolute expectation difference
+a,H4,SRDD,3000,2.723760073042314e-06,1,absolute expectation difference
+b,H6,SRDD,100,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,200,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,300,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,500,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,800,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,1200,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,2000,1.4600008003018417e-05,1,absolute expectation difference
+b,H6,SRDD,3000,1.4600008003018417e-05,1,absolute expectation difference
+c,BeH2,SRDD,1300,6.467193891246392e-07,1,absolute expectation difference
+c,BeH2,SRDD,1600,6.467193891246392e-07,1,absolute expectation difference
+c,BeH2,SRDD,2000,6.467193891246392e-07,1,absolute expectation difference
+c,BeH2,SRDD,2400,6.467193891246392e-07,1,absolute expectation difference
+c,BeH2,SRDD,3000,6.467193891246392e-07,1,absolute expectation difference
+d,N2,SRDD,1300,2.072458332631061e-06,1,absolute expectation difference
+d,N2,SRDD,1600,2.072458332631061e-06,1,absolute expectation difference
+d,N2,SRDD,2000,2.072458332631061e-06,1,absolute expectation difference
+d,N2,SRDD,2400,2.072458332631061e-06,1,absolute expectation difference
+d,N2,SRDD,3000,2.072458332631061e-06,1,absolute expectation difference
+e,sparse,GPD,45,0.013415154784095528,50,mean of instance-level absolute expectation differences
+e,sparse,GPD,160,0.00517201790138406,50,mean of instance-level absolute expectation differences
+e,sparse,GPD,572,0.0016586983925287251,50,mean of instance-level absolute expectation differences
+e,sparse,GPD,2038,0.0007788136502672209,50,mean of instance-level absolute expectation differences
+e,sparse,GPD,7259,0.00020388089909183053,50,mean of instance-level absolute expectation differences
+e,sparse,GPD,25848,5.2718947337912806e-05,50,mean of instance-level absolute expectation differences
+e,sparse,SRDD,45,0.02477595417039244,50,mean of instance-level absolute expectation differences
+e,sparse,SRDD,160,0.020260671895576524,50,mean of instance-level absolute expectation differences
+e,sparse,SRDD,572,0.004541219443123098,50,mean of instance-level absolute expectation differences
+e,sparse,SRDD,2038,0.0002870717033644106,50,mean of instance-level absolute expectation differences
+e,sparse,SRDD,7259,2.255044815492966e-05,50,mean of instance-level absolute expectation differences
+e,sparse,SRDD,25848,1.6618650899857812e-17,50,mean of instance-level absolute expectation differences
+f,dense,GPD,45,0.11566472527205203,50,mean of instance-level absolute expectation differences
+f,dense,GPD,160,0.06904009089205801,50,mean of instance-level absolute expectation differences
+f,dense,GPD,572,0.02624676922812105,50,mean of instance-level absolute expectation differences
+f,dense,GPD,2038,0.009977820871847816,50,mean of instance-level absolute expectation differences
+f,dense,GPD,7259,0.003083296272092717,50,mean of instance-level absolute expectation differences
+f,dense,GPD,25848,0.0009578013226432968,50,mean of instance-level absolute expectation differences
+f,dense,SRDD,45,0.43121949351189065,50,mean of instance-level absolute expectation differences
+f,dense,SRDD,160,0.24396478515760353,50,mean of instance-level absolute expectation differences
+f,dense,SRDD,572,0.10555280971891992,50,mean of instance-level absolute expectation differences
+f,dense,SRDD,2038,0.03169584033775593,50,mean of instance-level absolute expectation differences
+f,dense,SRDD,7259,0.003695620394874548,50,mean of instance-level absolute expectation differences
+f,dense,SRDD,25848,0.0005530044123185807,50,mean of instance-level absolute expectation differences

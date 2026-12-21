@@ -51,8 +51,7 @@ def load_integrals(source, particle_number=None):
                 raise ValueError("Specify particle_number or include n_electrons in the NPZ")
             result = ElectronicIntegrals(constant, h, g, electrons)
     else:
-        raise TypeError("SRDD requires molecular integrals or a benchmark name. "
-                        "Use random_benchmarks for the four-qubit general inputs.")
+        raise TypeError("SRDD requires molecular integrals or a benchmark name.")
     if particle_number is not None and result.n_electrons != particle_number:
         raise ValueError("Inconsistent electron count")
     return result

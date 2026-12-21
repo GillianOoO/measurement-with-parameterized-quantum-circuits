@@ -6,34 +6,25 @@ import numpy as np
 from pathlib import Path
 from typing import Iterable
 COLORS = {
-    "GPD": "#3F6F98",
     "SRDD": "#4F8A70",
     "FC-IMA": "#B45A45",
     "OGM": "#777472",
     "SG": "#4D4D4D",
     "Derand": "#A48974",
-    "LCS": "#89796C",
-    "AP": "#B89A7E",
 }
 MARKERS = {
-    "GPD": "*",
     "SRDD": "D",
     "FC-IMA": "o",
     "OGM": "v",
     "SG": "s",
     "Derand": "^",
-    "LCS": "o",
-    "AP": "P",
 }
 LINESTYLES = {
-    "GPD": "-",
     "SRDD": "-",
     "FC-IMA": (0, (3, 1, 1, 1)),
     "OGM": ":",
     "SG": "--",
     "Derand": "-.",
-    "LCS": "--",
-    "AP": "--",
 }
 
 
@@ -73,7 +64,7 @@ def line(
     method: str,
     **kwargs,
 ) -> None:
-    highlighted = method in {"GPD", "SRDD"}
+    highlighted = method == "SRDD"
     ax.plot(
         list(x),
         list(y),
@@ -81,7 +72,7 @@ def line(
         marker=MARKERS[method],
         linestyle=LINESTYLES[method],
         linewidth=1.65 if highlighted else 1.05,
-        markersize=4.8 if method == "GPD" else (4.0 if highlighted else 3.4),
+        markersize=4.0 if highlighted else 3.4,
         markeredgewidth=0.65,
         alpha=1.0 if highlighted else 0.82,
         zorder=5 if highlighted else 2,

@@ -2,8 +2,6 @@
 from collections import defaultdict
 from pathlib import Path
 import math
-import subprocess
-import sys
 import tempfile
 
 from manuscript_data_gen.tables import BIG, ROOT, index, read, prepare
@@ -46,8 +44,6 @@ def check_molecular():
             add(r, 'SRDD', 'budget', r['T'])
         for r in read(folder / 'noise_replicates.csv'):
             add(r, 'SRDD', 'noise', r['p'])
-    for r in read(base / 'gpd/results/empirical_replicates.csv'):
-        add(r, 'GPD', 'si_h4', r['shots'])
     for r in read(base / 'baselines/results/replicates.csv'):
         add(r, r['method'], r['series'], r[{'noise':'p', 'scan':'R'}.get(r['series'],'shots')])
     assert estimates.keys() == by_key.keys()
@@ -56,12 +52,11 @@ def check_molecular():
         assert n == int(by_key[key]['repeats'])
         rmse = math.sqrt(math.fsum(x*x for x in errors.values()) / n)
         assert abs(rmse - float(by_key[key]['rmse'])) < 1e-11, key
-    assert sum(map(len, estimates.values())) == 32500
-    print('Verified 338 molecular points, 32,500 labelled estimates and all table joins.', flush=True)
+    assert sum(map(len, estimates.values())) == 30900
+    print('Verified 330 molecular points, 30,900 labelled estimates and all table joins.', flush=True)
 
 
 if __name__ == '__main__':
     if not __debug__:
         raise SystemExit('Use normal Python without -O to enable numerical assertions.')
     check_molecular()
-    subprocess.run([sys.executable, '-B', 'verify.py'], cwd=ROOT/'random_benchmarks', check=True)

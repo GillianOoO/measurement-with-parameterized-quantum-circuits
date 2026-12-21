@@ -1,14 +1,11 @@
-"""Exact integer shot allocation and error evaluation."""
+"""Integer allocation of measurements to active settings."""
 
 from __future__ import annotations
 
-import math
 import operator
 from collections.abc import Sequence
 
 import numpy as np
-
-from .models import ErrorEstimate, Fragment, HamiltonianData
 
 
 def require_positive_integer(value: object, *, name: str = "total_shots") -> int:
@@ -55,80 +52,3 @@ def integer_range_allocation(ranges: Sequence[float], total_shots: int) -> np.nd
     if int(np.sum(allocation)) != shots:
         raise AssertionError("integer allocation failed exact shot conservation")
     return allocation
-
-
-def centered_fragments(
-    constant: float, fragments: Sequence[Fragment]
-) -> tuple[float, list[Fragment]]:
-    """Move every diagonal midpoint into the classically exact constant."""
-    updated_constant = float(constant)
-    output: list[Fragment] = []
-    for fragment in fragments:
-        midpoint = fragment.midpoint
-        updated_constant += midpoint
-        diagonal = fragment.diagonal - midpoint
-        if float(np.max(diagonal) - np.min(diagonal)) <= 0.0:
-            continue
-        output.append(
-            Fragment(
-                unitary=fragment.unitary,
-                diagonal=diagonal,
-                label=fragment.label,
-                metadata={**fragment.metadata, "removed_midpoint": midpoint},
-            )
-        )
-    return updated_constant, output
-
-
-def materialize(constant: float, fragments: Sequence[Fragment]) -> np.ndarray:
-    if not fragments:
-        raise ValueError("at least one fragment is required to infer the dimension")
-    dimension = len(fragments[0].diagonal)
-    output = float(constant) * np.eye(dimension, dtype=np.complex128)
-    for fragment in fragments:
-        output += fragment.matrix
-    return (output + output.conj().T) / 2.0
-
-
-def evaluate_error(
-    data: HamiltonianData,
-    approximate: np.ndarray,
-    fragments: Sequence[Fragment],
-    allocation: np.ndarray,
-    *,
-    calibrated_proxy_rmse: float | None = None,
-) -> ErrorEstimate:
-    residual = (data.matrix - approximate + (data.matrix - approximate).conj().T) / 2.0
-    spectral = float(np.max(np.abs(np.linalg.eigvalsh(residual))))
-    frobenius = float(np.linalg.norm(residual, ord="fro"))
-    sampling_bound = 0.0
-    for fragment, count in zip(fragments, allocation):
-        if int(count) > 0:
-            sampling_bound += fragment.half_range**2 / int(count)
-    independent = math.sqrt(max(spectral * spectral + sampling_bound, 0.0))
-    bias = variance = rmse = None
-    if data.state is not None:
-        state = data.state
-        exact_mean = float(np.real(np.vdot(state, data.matrix @ state)))
-        approximate_mean = float(np.real(np.vdot(state, approximate @ state)))
-        bias = approximate_mean - exact_mean
-        variance = 0.0
-        for fragment, count in zip(fragments, allocation):
-            if int(count) <= 0:
-                continue
-            operator = fragment.matrix
-            acted = operator @ state
-            mean = float(np.real(np.vdot(state, acted)))
-            second = float(np.real(np.vdot(acted, acted)))
-            variance += max(second - mean * mean, 0.0) / int(count)
-        rmse = math.sqrt(max(bias * bias + variance, 0.0))
-    return ErrorEstimate(
-        approximation_spectral_norm=spectral,
-        approximation_frobenius_norm=frobenius,
-        sampling_variance_bound=float(sampling_bound),
-        state_independent_rmse_bound=independent,
-        calibrated_proxy_rmse=calibrated_proxy_rmse,
-        state_bias=bias,
-        state_sampling_variance=variance,
-        state_rmse=rmse,
-    )

@@ -1,207 +1,74 @@
-"""Supplementary plot layout for the paired benchmarks."""
+"""Plot molecular sampling variances and the corresponding absolute SRDD bias."""
 import math
 from pathlib import Path
 from typing import Any
 
-from matplotlib.ticker import FuncFormatter, FixedLocator
+from matplotlib.ticker import FuncFormatter, FixedLocator, LogFormatterSciNotation
 import plotting_backend as base
+from tables import METHODS, MOLS
 
 plt = base.plt
 np = base.np
-RANDOM_BENCHMARKS = ("sparse", "dense")
 
 
-def render(output_dir: Path, random_rows: list[dict[str, Any]],
-           molecular_data: list[dict[str, str]]) -> list[dict[str, Any]]:
-    """Render the two-row layout. Return the exact values used for the bias bars."""
+def render(output_dir: Path, molecular_rows: list[dict[str, Any]],
+           bias_rows: list[dict[str, Any]]) -> None:
+    """Draw one variance and bias panel for each fixed molecular geometry."""
     output_dir.mkdir(parents=True, exist_ok=True)
-    molecular_rows: list[dict[str, Any]] = [
-        dict(row)
-        for row in molecular_data
-        if row["method"] not in {"AGPD", "GPD"}
-    ]
-    molecules = ("H4", "H6", "BeH2", "N2")
-    methods = {
-        "H4": ("SRDD", "OGM", "SG", "Derand"),
-        "H6": ("SRDD", "OGM", "SG", "Derand"),
-        "BeH2": ("SRDD", "FC-IMA", "OGM", "SG", "Derand"),
-        "N2": ("SRDD", "FC-IMA", "OGM", "SG", "Derand"),
-    }
-    budgets = {
-        molecule: sorted(
-            {
-                int(row["T_total_shots"])
-                for row in molecular_rows
-                if row["molecule"] == molecule
-            }
-        )
-        for molecule in molecules
-    }
-    for molecule in molecules:
-        for method in methods[molecule]:
-            observed = sorted(
-                int(row["T_total_shots"])
-                for row in molecular_rows
-                if row["molecule"] == molecule and row["method"] == method
-            )
-            if observed != budgets[molecule]:
-                raise RuntimeError(f"Incomplete SI variance grid for {molecule}/{method}")
-    molecular_rows.sort(
-        key=lambda row: (
-            molecules.index(str(row["molecule"])),
-            int(row["T_total_shots"]),
-            methods[str(row["molecule"])].index(str(row["method"])),
-        )
-    )
-    # Use one common budget domain for all upper curves and lower bars.
-    # Zero GPD variance cannot be shown on a logarithmic variance axis.
-    random_plot_budgets = {
-        benchmark: {
-            int(row["shots"]) for row in random_rows
-            if row["benchmark"] == benchmark and row["method"] == "GPD"
-            and int(row["shots"]) >= 45
-            and float(row["mean_instance_state_dependent_variance_hartree2"]) > 0.0
-        }
-        for benchmark in RANDOM_BENCHMARKS
-    }
-    if any(counts != {45, 160, 572, 2038, 7259, 25848} for counts in random_plot_budgets.values()):
-        raise ValueError("Display grid must be reviewed for a zero-variance GPD point")
-    panels = (
-        ("molecule", "H4", r"H$_4$"),
-        ("molecule", "H6", r"H$_6$"),
-        ("molecule", "BeH2", r"BeH$_2$"),
-        ("molecule", "N2", r"N$_2$"),
-        ("ensemble", "sparse", "Sparse"),
-        ("ensemble", "dense", "Dense"),
-    )
+    titles = {"H4": r"H$_4$", "H6": r"H$_6$", "BeH2": r"BeH$_2$", "N2": r"N$_2$"}
     fig = plt.figure(figsize=(7.25, 6.35))
     grid = fig.add_gridspec(
-        2, 3, left=0.115, right=0.985, bottom=0.09, top=0.895,
-        wspace=0.57, hspace=0.45,
+        2, 2, left=0.12, right=0.985, bottom=0.09, top=0.90,
+        wspace=0.45, hspace=0.45,
     )
-    bias_rows: list[dict[str, Any]] = []
     axes_by_panel = []
-    for panel, (kind, target, title) in enumerate(panels):
-        inner = grid[panel // 3, panel % 3].subgridspec(
-            2, 1, height_ratios=(3.0, 1.0), hspace=0.0
-        )
+    for panel, target in enumerate(MOLS):
+        inner = grid[panel].subgridspec(2, 1, height_ratios=(3.0, 1.0), hspace=0.0)
         ax = fig.add_subplot(inner[0])
         bias_ax = fig.add_subplot(inner[1], sharex=ax)
         axes_by_panel.append((ax, bias_ax))
-        random_methods = ("GPD", "SRDD", "OGM", "SG", "Derand", "LCS", "AP")
-        panel_methods = methods[target] if kind == "molecule" else random_methods
-        for method in panel_methods:
-            if kind == "molecule":
-                selected = sorted(
-                    (
-                        row
-                        for row in molecular_rows
-                        if row["molecule"] == target and row["method"] == method
-                    ),
-                    key=lambda row: int(row["T_total_shots"]),
-                )
-                x_values = [int(row["T_total_shots"]) for row in selected]
-                y_values = [float(row["estimator_variance_hartree2"]) for row in selected]
-            else:
-                selected = sorted(
-                    (
-                        row
-                        for row in random_rows
-                        if row["benchmark"] == target and row["method"] == method
-                        and int(row["shots"]) in random_plot_budgets[target]
-                    ),
-                    key=lambda row: int(row["shots"]),
-                )
-                positive = [
-                    row
-                    for row in selected
-                    if float(row["mean_instance_state_dependent_variance_hartree2"]) > 0.0
-                ]
-                x_values = [int(row["shots"]) for row in positive]
-                y_values = [
-                    float(row["mean_instance_state_dependent_variance_hartree2"])
-                    for row in positive
-                ]
-            base.line(
-                ax,
-                x_values,
-                y_values,
-                method,
+        selected_bias = sorted((row for row in bias_rows if row["benchmark"] == target),
+                               key=lambda row: int(row["measurements"]))
+        budgets = [int(row["measurements"]) for row in selected_bias]
+        bias = np.array([float(row["absolute_bias"]) for row in selected_bias])
+        if not budgets or not np.all(np.isfinite(bias) & (bias >= 0)):
+            raise RuntimeError(f"Invalid absolute-bias data for {target}")
+        for method in METHODS:
+            if target in ("H4", "H6") and method == "FC-IMA":
+                continue
+            selected = sorted(
+                (row for row in molecular_rows if row["molecule"] == target and row["method"] == method),
+                key=lambda row: int(row["T_total_shots"]),
             )
+            if [int(row["T_total_shots"]) for row in selected] != budgets:
+                raise RuntimeError(f"Incomplete SI variance grid for {target}/{method}")
+            values = [float(row["estimator_variance_hartree2"]) for row in selected]
+            base.line(ax, budgets, values, method)
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_title(title)
+        ax.set_title(titles[target])
+        if target == "BeH2":
+            # Leave space for the zero label below the shared variance/bias border.
+            ax.yaxis.set_minor_locator(FixedLocator([4e-4, 6e-4, 2e-3, 3e-3]))
+            ax.yaxis.set_minor_formatter(LogFormatterSciNotation(minor_thresholds=(10, 10)))
         ax.grid(True, which="major", linestyle="--", linewidth=0.45, alpha=0.35)
         ax.tick_params(which="both", direction="in", top=True, right=True, labelbottom=False)
         base.panel_label(ax, f"({chr(ord('a') + panel)})")
-        if panel in (0, 3):
+        if panel % 2 == 0:
             ax.set_ylabel(r"$\operatorname{Var}_{\rho}(\widehat E_T)$")
-        if kind == "molecule":
-            selected_bias = sorted(
-                (row for row in molecular_rows if row["molecule"] == target and row["method"] == "SRDD"),
-                key=lambda row: int(row["T_total_shots"]),
-            )
-            bias_method = "SRDD"
-            bias_x = [int(row["T_total_shots"]) for row in selected_bias]
-            bias_y = [abs(float(row["signed_approximation_bias_hartree"])) for row in selected_bias]
-            for row, absolute_bias in zip(selected_bias, bias_y):
-                variance = float(row["estimator_variance_hartree2"])
-                mse = float(row["analytic_MSE_hartree2"])
-                if not math.isclose(mse, variance + absolute_bias**2, rel_tol=1.0e-10, abs_tol=1.0e-14):
-                    raise RuntimeError(f"Molecular bias/MSE mismatch for {target}/T={row['T_total_shots']}")
-            bias_series = [(bias_method, bias_x, bias_y)]
-        else:
-            bias_series = []
-            for bias_method in ("GPD", "SRDD"):
-                selected_bias = sorted(
-                    (row for row in random_rows if row["benchmark"] == target and row["method"] == bias_method
-                     and int(row["shots"]) in random_plot_budgets[target]),
-                    key=lambda row: int(row["shots"]),
-                )
-                bias_series.append((
-                    bias_method,
-                    [int(row["shots"]) for row in selected_bias],
-                    [float(row["mean_instance_absolute_approximation_bias"]) for row in selected_bias],
-                ))
-        all_bias_values = [v for _, _, values in bias_series for v in values]
-        if not all_bias_values or any(not math.isfinite(v) or v < 0.0 for v in all_bias_values):
-            raise RuntimeError(f"Invalid absolute-bias data for {target}")
-        # One group per T; multiple methods have adjacent bars on the log axis.
-        # Negative plotting coordinates place absolute-bias magnitudes below zero.
-        # The underlying bias table and the displayed tick magnitudes stay nonnegative.
+
+        # Place nonnegative bias magnitudes beneath the variance panel.
         shared_xlim = ax.get_xlim()
-        for series_index, (bias_method, bias_x, bias_y) in enumerate(bias_series):
-            log_x = np.log10(np.asarray(bias_x, dtype=float))
-            log_width = min(0.6 * float(np.min(np.diff(log_x))), 0.08 * float(np.ptp(log_x)))
-            n_series = len(bias_series)
-            if n_series == 1:
-                bar_left = 10.0 ** (log_x - log_width / 2)
-                bar_right = 10.0 ** (log_x + log_width / 2)
-            else:
-                slot = log_width / n_series
-                center = log_x + (series_index - (n_series - 1) / 2) * slot
-                bar_left = 10.0 ** (center - 0.45 * slot)
-                bar_right = 10.0 ** (center + 0.45 * slot)
-            bias_ax.bar(
-                bar_left, -np.asarray(bias_y), width=bar_right - bar_left,
-                align="edge", bottom=0.0, color=base.COLORS[bias_method],
-                edgecolor=base.COLORS[bias_method], linewidth=0.55, alpha=0.90,
-                label=bias_method, zorder=3,
-            )
-            for total, value in zip(bias_x, bias_y):
-                bias_rows.append({
-                    "panel": chr(ord("a") + panel),
-                    "benchmark": target,
-                    "method": bias_method,
-                    "measurements": total,
-                    "absolute_bias": value,
-                    "instances": 1 if kind == "molecule" else 50,
-                    "aggregation": "absolute expectation difference" if kind == "molecule" else "mean of instance-level absolute expectation differences",
-                })
+        log_x = np.log10(budgets)
+        width = min(0.6 * np.min(np.diff(log_x)), 0.08 * np.ptp(log_x))
+        left = 10.0 ** (log_x - width / 2)
+        right = 10.0 ** (log_x + width / 2)
+        bias_ax.bar(left, -bias, width=right - left, align="edge",
+                    color=base.COLORS["SRDD"], linewidth=0.55, alpha=0.90, zorder=3)
         ax.set_xlim(shared_xlim)
         bias_ax.set_yscale("linear")
         # Reserve space below the longest bar for the scientific-scale label.
-        requested_top = max(all_bias_values) * 1.4 if max(all_bias_values) > 0.0 else 1.0
+        requested_top = max(bias) * 1.4 if max(bias) > 0.0 else 1.0
         exponent = math.floor(math.log10(requested_top))
         scale = 10.0**exponent
         mantissa = requested_top / scale
@@ -224,7 +91,6 @@ def render(output_dir: Path, random_rows: list[dict[str, Any]],
         bias_ax.tick_params(axis="x", which="both", direction="in", top=True, labelsize=8.5)
         bias_ax.grid(True, which="major", linestyle="--", linewidth=0.45, alpha=0.35)
         bias_ax.set_xlabel("The number of measurements", fontsize=8.5)
-    legend_order = ("GPD", "SRDD", "FC-IMA", "OGM", "SG", "Derand", "LCS", "AP")
     handles = [
         plt.Line2D(
             [0],
@@ -234,17 +100,17 @@ def render(output_dir: Path, random_rows: list[dict[str, Any]],
             linestyle=base.LINESTYLES[method],
             label=method,
         )
-        for method in legend_order
+        for method in METHODS
     ]
     fig.legend(
         handles=handles,
-        ncol=8,
+        ncol=len(METHODS),
         loc="upper center",
         bbox_to_anchor=(0.5, 0.995),
-        columnspacing=0.62,
+        columnspacing=1.5,
         handlelength=2.0,
         handletextpad=0.35,
-        fontsize=7.4,
+        fontsize=8.5,
         frameon=False,
     )
     fig.canvas.draw()
@@ -275,4 +141,3 @@ def render(output_dir: Path, random_rows: list[dict[str, Any]],
         panel_path = panel_dir / f"supp_variance_bias_panel_{chr(ord('a') + panel)}.png"
         fig.savefig(panel_path, dpi=320, bbox_inches=bounds)
     plt.close(fig)
-    return bias_rows

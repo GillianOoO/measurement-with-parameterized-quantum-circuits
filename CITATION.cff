@@ -1,5 +1,5 @@
 cff-version: 1.2.0
-message: "Please cite the paper below and record the repository commit. The arXiv paper is to be updated to reflect the current manuscript and GPD/SRDD results."
+message: "Please cite the paper below and record the repository commit used for the molecular calculations."
 title: "Measurement with parameterized quantum circuits"
 type: software
 authors:
